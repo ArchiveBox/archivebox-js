@@ -1,0 +1,14 @@
+tests/derivations-live.test.ts
+  h_923c208e183a7b 17-25,27-28,99-110
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "aa26e72e598302370e01039a4c5a6ff861172c8a",
+  "prompts": {},
+  "humans": {
+    "h_923c208e183a7b": {
+      "author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
