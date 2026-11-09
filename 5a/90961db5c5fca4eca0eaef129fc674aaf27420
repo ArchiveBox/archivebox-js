@@ -1,0 +1,18 @@
+tests/live-sites.test.ts
+  h_923c208e183a7b 1-2,56-57,60-61,103
+tests/offline-output-contract.ts
+  h_923c208e183a7b 1-152
+tests/retained-output-contract.test.ts
+  h_923c208e183a7b 1-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5a90961db5c5fca4eca0eaef129fc674aaf27420",
+  "prompts": {},
+  "humans": {
+    "h_923c208e183a7b": {
+      "author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
