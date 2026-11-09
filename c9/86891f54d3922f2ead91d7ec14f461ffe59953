@@ -1,0 +1,16 @@
+tests/google-sheets-app-replay-live.test.ts
+  h_923c208e183a7b 47
+tests/http-cache-live.test.ts
+  h_923c208e183a7b 7-8,13-24,28-29,31,36-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c986891f54d3922f2ead91d7ec14f461ffe59953",
+  "prompts": {},
+  "humans": {
+    "h_923c208e183a7b": {
+      "author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
