@@ -1,0 +1,44 @@
+README.md
+  h_923c208e183a7b 63
+abx-plugins/README.md
+  h_923c208e183a7b 19-20
+abx-plugins/abx_plugins/plugins/dom/browser/card.ts
+  h_923c208e183a7b 4,8
+abx-plugins/abx_plugins/plugins/dom/browser/document.ts
+  h_923c208e183a7b 1-15,18,20
+abx-plugins/abx_plugins/plugins/dom/browser/on_Snapshot__53_dom.ts
+  h_923c208e183a7b 1-28
+abx-plugins/abx_plugins/plugins/dom/config.json
+  h_923c208e183a7b 3-9
+docs/plugin-ports.md
+  h_923c208e183a7b 27
+src/archive/ARTICLE-PROVENANCE.md
+  h_923c208e183a7b 6
+src/archive/reader.ts
+  h_923c208e183a7b 182
+tests/article-images-live.test.ts
+  h_923c208e183a7b 12-22,42-45,55
+tests/dom-capture-live.test.ts
+  h_923c208e183a7b 1-85
+tests/fixtures/dom-capture/page.html
+  h_923c208e183a7b 1-23
+tests/fixtures/dom-capture/probe.svg
+  h_923c208e183a7b 1
+tests/live-sites.test.ts
+  h_923c208e183a7b 63
+tests/run-live.mjs
+  h_923c208e183a7b 15,18
+tests/screenshot-live.test.ts
+  h_923c208e183a7b 76-87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "297724b9f5673581e46c1a8d1feb14f83ff70bd8",
+  "prompts": {},
+  "humans": {
+    "h_923c208e183a7b": {
+      "author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
