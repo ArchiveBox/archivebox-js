@@ -55,6 +55,7 @@ export async function replayHTML(archive: ArchiveReader, html: string, url: stri
   // DOMPurify already parsed the whole document. Use that sanitized tree
   // directly instead of serializing and parsing every node a second time.
   const cleaned = DOMPurify.sanitize(html, { WHOLE_DOCUMENT: true, RETURN_DOM: true, ALLOWED_URI_REGEXP: allowedURI, ADD_TAGS: ['style', 'link', 'base'], ADD_ATTR: ['rel'], FORBID_TAGS: ['script', 'iframe', 'object', 'embed',...(preserveForms?[]:['form'])] });
+  if (!cleaned) throw new Error('Could not sanitize replay document');
   const doc = cleaned.ownerDocument!;
   const base = doc.querySelector('base') || doc.createElement('base');
   base.href = new URL(base.getAttribute('href') || url, url).href;
