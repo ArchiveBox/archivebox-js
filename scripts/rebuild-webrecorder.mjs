@@ -78,9 +78,9 @@ for (const spec of specs) {
     run(process.execPath, [path.join(root, 'yarn-classic/bin/yarn.js'), 'install', '--frozen-lockfile', '--ignore-scripts', '--non-interactive'], directory);
     run(process.execPath, ['node_modules/rollup/dist/bin/rollup', '-c', 'rollup.config.prod.js'], directory);
   } else {
-    // Supported in-range deduplication removes the CLI-only ansi-regex 5.0.0 advisory.
+    // Update the build lock too: Wabac bundles the XML parser into replay workers.
     run('git', ['apply', path.join(patchDir, 'wabac-build-lock.patch')], directory);
-    assert.equal(sha256(await readFile(path.join(directory, 'yarn.lock'))), '6d6ddb0ecc40cc3f2e08ad5ed17928ff6d921d8401783c4b599bdd2d24724cac');
+    assert.equal(sha256(await readFile(path.join(directory, 'yarn.lock'))), 'de21240d873a26c77ef40c6fd2271b896ea8005d4bf7df0483d7eb4b5a6c1618');
     run(process.execPath, [path.join(root, 'yarn-modern/bin/yarn.js'), 'install', '--immutable'], directory, { YARN_ENABLE_SCRIPTS: 'false', YARN_NODE_LINKER: 'node-modules' });
     await copyFile(path.join(root, 'wombat/src/wombat.js'), path.join(directory, 'node_modules/@webrecorder/wombat/src/wombat.js'));
     run(process.execPath, ['node_modules/webpack/bin/webpack.js', '--mode', 'production'], directory);

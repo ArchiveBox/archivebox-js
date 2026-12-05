@@ -9,13 +9,13 @@
       "yarn.lock": "5b537bef073a9b52bd4d2bc75d7e6bcc83d3f521a335def08f1c338bf0384b01"
     },
     "runtimeFiles": {
-      "dist/index.js": "90da199c8dbe237861a7a2faec413489c877a5d9f54257060d84876a28989dac",
-      "dist/sw.js": "bce6e2af6aca922ade8c115088c07a914e3769231eeb1c9c6f4d7f88c9aaf252",
-      "dist/swlib.js": "2c0dda9f545ba5240a4a31126fd7ded4a93a4f6f6378dd038773ad44977faaf7"
+      "dist/index.js": "cd1613c2fec5a95503afbec7993ee3cc1349cfbb50617b6f3961bd445b1dd2d2",
+      "dist/sw.js": "4acf6d4d6cc97bdc4c841653b17d7bf6985950d5f372cd341fbc8a18960a63c5",
+      "dist/swlib.js": "889883031719405949e9064373eef84557819da92adca6dd4b71f434d876331f"
     },
     "upstreamYarnLockSha256": "5b537bef073a9b52bd4d2bc75d7e6bcc83d3f521a335def08f1c338bf0384b01",
-    "patchedYarnLockSha256": "6d6ddb0ecc40cc3f2e08ad5ed17928ff6d921d8401783c4b599bdd2d24724cac",
-    "buildLockChange": "Yarn 4.17.1 dedupe ansi-regex: ^5.0.0 and ^5.0.1 both resolve to existing 5.0.1; no override; emitted bytes unchanged."
+    "patchedYarnLockSha256": "de21240d873a26c77ef40c6fd2271b896ea8005d4bf7df0483d7eb4b5a6c1618",
+    "buildLockChange": "Resolve ansi-regex ^5.0.0 and ^5.0.1 to 5.0.1 and fast-xml-parser ^5.7.0 to 5.12.1 within the existing dependency ranges."
   },
   "wombat": {
     "version": "3.11.0",
