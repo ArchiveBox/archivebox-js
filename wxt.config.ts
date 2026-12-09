@@ -1,10 +1,29 @@
-import { defineConfig } from 'wxt';
+import { defineConfig, type Wxt } from 'wxt';
 import { version } from './package.json';
 import { existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import {browserAssets,pythonRuntimeRevision} from './scripts/browser-assets';
 import {browsertrixSource} from './scripts/browsertrix';
+
+// WXT 0.21.2 replaces the runner when a watched change resolves fresh config.
+const activeDevRunners = new WeakMap<Wxt, Wxt['config']['runner']>();
+function preserveDevBrowser(wxt: Wxt) {
+  if (wxt.config.command !== 'serve') return;
+  const runner = wxt.config.runner;
+  wxt.config.runner = {
+    ...runner,
+    async openBrowser() {
+      activeDevRunners.set(wxt, runner);
+      await runner.openBrowser();
+    },
+    async closeBrowser() {
+      const active = activeDevRunners.get(wxt) ?? runner;
+      await active.closeBrowser?.();
+      if (activeDevRunners.get(wxt) === active) activeDevRunners.delete(wxt);
+    },
+  };
+}
 
 // The studio needs filenames, not executable hooks. Only hook-worker imports
 // hook modules, so Vite does not emit a second copy for the studio bundle.
@@ -29,6 +48,7 @@ export default defineConfig({
   },
   vite: () => ({ plugins:[browsertrixSource()],resolve:{conditions:['onnxruntime-web-use-extern-wasm'],alias:{'node:buffer':'buffer','node:path':'path-browserify','node:events':'events','node:stream':'readable-stream','node:url':'url'}}, define: { __ABX_HOOK_PATHS__: JSON.stringify(hookPaths),__ABX_PYTHON_RUNTIME_REVISION__:JSON.stringify(pythonRuntimeRevision()) }, worker: { format: 'es' } }),
   hooks: {
+    'config:resolved': preserveDevBrowser,
     'build:publicAssets': (_wxt, assets) => {
       assets.push(...browserAssets());
     },
