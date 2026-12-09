@@ -4,6 +4,8 @@ import {createRequire} from 'node:module';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 
+const extraChromiumArgs: string[] = JSON.parse(process.env.CHROME_ARGS_EXTRA ?? '[]');
+
 // Browser-level dependency regressions supplement the retained real WACZ tests.
 // Serve the installed bundles, including Wombat returned by an actual SWReplay.
 async function serveInstalledBundles(){
@@ -26,7 +28,7 @@ async function serveInstalledBundles(){
 }
 
 for(const bundle of ['index.js','swlib.js'])test(`installed ${bundle} preserves classic function hoisting, reassignment and replay closures`,async()=>{
- const server=await serveInstalledBundles(),browser=await chromium.launch({channel:'chromium',headless:true});
+ const server=await serveInstalledBundles(),browser=await chromium.launch({channel:'chromium',headless:true,args:extraChromiumArgs});
  try{
   const page=await browser.newPage(),errors:string[]=[];page.on('pageerror',error=>errors.push(String(error)));await page.goto(server.origin);
   const scripts=await page.evaluate(async bundle=>{
@@ -50,7 +52,7 @@ for(const bundle of ['index.js','swlib.js'])test(`installed ${bundle} preserves 
 });
 
 test('installed Wabac retains upstream mutable class declarations',async()=>{
- const server=await serveInstalledBundles(),browser=await chromium.launch({channel:'chromium',headless:true});
+ const server=await serveInstalledBundles(),browser=await chromium.launch({channel:'chromium',headless:true,args:extraChromiumArgs});
  try{
   const page=await browser.newPage(),errors:string[]=[];page.on('pageerror',error=>errors.push(String(error)));await page.goto(server.origin);
   const scripts=await page.evaluate(async()=>{
@@ -63,7 +65,7 @@ test('installed Wabac retains upstream mutable class declarations',async()=>{
 });
 
 for(const embedded of [false,true])test(`installed ${embedded?'embedded':'standalone'} Wombat accepts real TrustedHTML for document.write and writeln`,async()=>{
- const server=await serveInstalledBundles(),browser=await chromium.launch({channel:'chromium',headless:true});
+ const server=await serveInstalledBundles(),browser=await chromium.launch({channel:'chromium',headless:true,args:extraChromiumArgs});
  try{
   const page=await browser.newPage(),errors:string[]=[];page.on('pageerror',error=>errors.push(String(error)));await page.goto(server.origin);
   if(embedded)await page.evaluate(async()=>{

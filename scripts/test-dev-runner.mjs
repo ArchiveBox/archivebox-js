@@ -10,6 +10,7 @@ import {createServer, version} from 'wxt';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const script = fileURLToPath(import.meta.url);
+const extraChromiumArgs = JSON.parse(process.env.CHROME_ARGS_EXTRA ?? '[]');
 
 // Keep the worker's stdin open even in CI. Vite treats stdin EOF as a request
 // to exit, which would otherwise produce an apparent success before assertions.
@@ -128,7 +129,7 @@ async function exerciseRunner(mode) {
       dev: {server: {host: '127.0.0.1', origin: '127.0.0.1'}},
       webExt: {
         binaries: {chrome: chromium.executablePath()},
-        chromiumArgs: ['--headless=new'], startUrls: ['about:blank'],
+        chromiumArgs: ['--headless=new', ...extraChromiumArgs], startUrls: ['about:blank'],
         chromiumProfile: profile, keepProfileChanges: true,
       },
       hooks: {'server:created'(wxt, created) {
