@@ -59,7 +59,7 @@
     "mupdf": "1.28.1",
     "officeparser": "8.1.0",
     "pako": "^3.0.2",
-    "parse5": "^8.0.1",
+    "parse5": "^8.1.1",
     "path-browserify": "^1.0.1",
     "pyodide": "0.29.3",
     "react": "^19.2.4",
