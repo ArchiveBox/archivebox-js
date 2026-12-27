@@ -27,7 +27,7 @@ Ranges below cover two runs of each engine on each URL. MB means 1,000,000 bytes
 | **Final allocated disk space** | **41.51–41.52 MB** | **36.92–36.93 MB** | **320.25–320.26 MB** | **57.23–57.24 MB** |
 | Final logical file bytes | 41.03–41.04 MB | 36.92–36.93 MB | 319.59–319.60 MB | 57.23–57.24 MB |
 
-¹ Native command-line downloader requests are additional and are not observed by Chrome NetLog. The native browser column must not be interpreted as its total request count; the JS plugin requests run through Chrome and appear in that column. External byte measurements cover the sampled process tree in both cases.
+¹ Chrome NetLog counts requests made through Chrome. This includes JavaScript plugin requests. Native hooks can also make requests outside Chrome. The external byte measurements cover the entire process tree in both cases.
 
 - **All eight runs completed without failed capture hooks.** The default native suite ran 50 snapshot hooks across 46 plugin namespaces. JS enabled all 48 namespaces, with 27 capture hooks across 26 namespaces and the remaining outputs provided through derived/shared views. These counts describe different plugin organizations, not equivalent independent engines.
 - **The audio selection matches:** both engines selected the same ten SoundCloud track IDs and format IDs on `sweeting.me`. Native yt-dlp saved about 33.0 MB of assembled audio, plus artwork and metadata; WACZ preserves the originals and fragments for replay-time assembly. Both found no yt-dlp media on the blog.

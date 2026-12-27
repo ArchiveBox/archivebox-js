@@ -91,9 +91,9 @@ The [ArchiveBox records](docs/interchange.md) use Python's existing `Snapshot`, 
 | Repository | Role | Execution and storage |
 | --- | --- | --- |
 | **[archivebox-js](https://github.com/ArchiveBox/archivebox-js)** | Browser capture engine and snapshot player | JavaScript workers and WASM runtimes; one WACZ per capture |
-| **[abx-dl](https://github.com/ArchiveBox/abx-dl)** | Standalone downloader CLI and orchestration library | Native processes, executable plugin hooks, snapshot folders, and output manifests |
+| **[abx-dl](https://github.com/ArchiveBox/abx-dl)** | Standalone CLI and Python library for running ArchiveBox plugins | Native processes, executable plugin hooks, snapshot folders, and output manifests |
 | **[abx-plugins](https://github.com/ArchiveBox/abx-plugins)** | Shared extraction tools, configuration, and presentation templates | Multi-language hooks and plugin-owned output formats |
-| **[ArchiveBox](https://github.com/ArchiveBox/ArchiveBox)** | Collection management, scheduling, web UI, and APIs | Python/Django, a collection database, and the downloader/plugin ecosystem |
+| **[ArchiveBox](https://github.com/ArchiveBox/ArchiveBox)** | Collection management, scheduling, web UI, and APIs | Python/Django, a collection database, and ArchiveBox plugins |
 
 The browser approach brings several practical benefits:
 
