@@ -92,7 +92,7 @@
     "@wxt-dev/module-react": "^1.1.5",
     "replaywebpage": "2.5.3",
     "typescript": "^5.9.3",
-    "vite": "8.1.6",
+    "vite": "8.1.7",
     "wxt": "0.21.2",
     "esbuild": "0.28.2",
     "web-ext": "10.8.0"
